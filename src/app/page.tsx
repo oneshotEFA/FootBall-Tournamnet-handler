@@ -1,7 +1,5 @@
-import Datenavigation from "@/component/dateNavigation";
-import MatchListing from "@/component/matchListing";
-import UpcomingMatches from "@/component/upcomingGames";
 import HomeHeader from "@/component/header";
+import TournamentSelector from "@/component/selector";
 export default function Home() {
   return (
     <main className="bg-[#0B0B0C] min-h-screen">
@@ -9,12 +7,12 @@ export default function Home() {
         title_1="FOOT"
         title_2="BALL"
         title_3="TOURNAMENTS"
-        description="We offer a comprehensive range of digital services to help your business grow and succeed in the digital landscape."
-        button_1="Check Matches"
-        button_2="Learn More"
+        description="The ACT Football Tournament brings together passion, teamwork, and talent on one field. A thrilling competition where students showcase their skills, unity, and school spirit — building memories beyond the game."
+        button_1="Check Tournaments"
+        
         backgroundImage="/image/background.jpeg"
       />
-      <MatchListing />
+      <TournamentSelector />
     </main>
   ); //
 }

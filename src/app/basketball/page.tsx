@@ -1,6 +1,5 @@
-import Datenavigation from "@/component/dateNavigation";
+import ComingSoon from "@/component/commingsoon";
 import HomeHeader from "@/component/header";
-import UpcomingMatches from "@/component/upcomingGames";
 
 export default function BasketBall() {
   return (
@@ -14,9 +13,11 @@ export default function BasketBall() {
         button_2="Learn More"
         backgroundImage="/image/back.webp"
       />
-      <Datenavigation />
-
-      <UpcomingMatches />
+      <ComingSoon
+        title="ACT TOURNAMENTS"
+        subtitle="PS games Tournament coming soon"
+        launchAt={new Date(Date.now() + 1500 * 60 * 60 * 24 * 21)} 
+      />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 // Mock data for the LiveScore application
 
 export const mockMatches = [
+  
   // MLS
   {
     id: "1",

@@ -39,13 +39,14 @@ type inputs = {
 export default function CustomizableHeader(detail: inputs) {
   return (
     <section
-      className="relative py-24 px-4 sm:px-8 md:px-12 lg:px-24 overflow-hidden"
+      className="relative  py-24 px-4 sm:px-8 md:px-12 lg:px-24 overflow-hidden"
       style={{
         backgroundImage: `url(${detail.backgroundImage})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
     >
+      <div className="absolute inset-0 bg-black/80"></div>
       <motion.div
         initial={{ opacity: 0.3, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -120,9 +121,6 @@ export default function CustomizableHeader(detail: inputs) {
         >
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Button>{detail.button_1}</Button>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <ButtonTwo>{detail.button_2}</ButtonTwo>
           </motion.div>
         </motion.div>
       </div>

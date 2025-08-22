@@ -1,18 +1,33 @@
+"use client";
+import { MatchDetail } from "@/utli/type/team";
 import { Clock } from "lucide-react";
 
-const MatchCard = ({ match }: any) => {
-  const isLive = match.status === "On-Going";
-  const isFinished = match.status === "Played";
-  const isScheduled = match.status === "Up-Coming";
+import { useRouter } from "next/navigation";
+
+const MatchCard = ({ match }: { match: MatchDetail }) => {
+  const router = useRouter();
+  const isLive = match.MatchStatus === "On-Going";
+  const isFinished = match.MatchStatus === "Played";
+  const isScheduled = match.MatchStatus === "Up-Coming";
 
   const formatTime = (timeString: any) => {
     if (isLive) return "LIVE";
     if (isFinished) return "FT";
     return timeString;
   };
-
+  function goToDetail() {
+    const matchId = match.id;
+    const teamOneId = match.team_ones?.[0]?.id;
+    const teamTwoId = match.team_twos?.[0]?.id;
+    router.push(
+      `/tournaments/detail?matchId=${matchId}&teamOneId=${teamOneId}&teamTwoId=${teamTwoId}`
+    );
+  }
   return (
-    <div className="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:bg-gray-750 transition-colors">
+    <div
+      onClick={goToDetail}
+      className="bg-gray-800 border cursor-pointer border-gray-700 rounded-lg p-4 hover:bg-gray-750 transition-colors"
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <div
@@ -27,7 +42,7 @@ const MatchCard = ({ match }: any) => {
             }
           `}
           >
-            {formatTime(match.time)}
+            {formatTime(match.startingTime)}
           </div>
           {isScheduled && <Clock className="h-4 w-4 text-gray-400" />}
         </div>
@@ -38,15 +53,15 @@ const MatchCard = ({ match }: any) => {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center text-xs">
-              {match.homeTeam.name.charAt(0)}
+              {match.team_ones[0].TeamName.charAt(0)}
             </div>
             <span className="text-white font-medium">
-              {match.homeTeam.name}
+              {match.team_ones[0].TeamName}
             </span>
           </div>
           {(isLive || isFinished) && (
             <span className="text-xl font-bold text-white">
-              {match.score?.home || 0}
+              {match.Team1Score || 0}
             </span>
           )}
         </div>
@@ -54,15 +69,15 @@ const MatchCard = ({ match }: any) => {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center text-xs">
-              {match.awayTeam.name.charAt(0)}
+              {match.team_twos[0].TeamName.charAt(0)}
             </div>
             <span className="text-white font-medium">
-              {match.awayTeam.name}
+              {match.team_twos[0].TeamName}
             </span>
           </div>
           {(isLive || isFinished) && (
             <span className="text-xl font-bold text-white">
-              {match.score?.away || 0}
+              {match.Team2Score || 0}
             </span>
           )}
         </div>
