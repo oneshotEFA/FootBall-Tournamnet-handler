@@ -4,41 +4,24 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Tournament } from "@/utli/type/tournament";
-import { useEffect, useState } from "react";
 
-const tournaments = [
-  {
-    id: "ucl",
-    name: "ACT League 24/25",
-    logo: "/logos/ucl.png",
-    status: "Upcoming",
-  },
-  {
-    id: "epl",
-    name: "Premier League",
-    logo: "/logos/epl.png",
-    status: "Ongoing",
-  },
-  { id: "laliga", name: "La Liga", logo: "/logos/laliga.png", status: "Ended" },
-];
 
+import useSWR from "swr";
+import { fetcher } from "@/utli/lib/fetcher";
 export default function TournamentSelector() {
   const router = useRouter();
-  const [tournament, setTournament] = useState<Tournament[]>([]);
-  const [loading, setLoading] = useState(true);
+
   const handleSelect = (id: string) => {
     router.push(`/tournaments?id=${id}`);
   };
-  useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      const res = await fetch("/api/tournament");
-      const data = await res.json();
-      setTournament(data.data);
-      setLoading(false);
-    };
-    fetchData();
-  }, []);
+  const { data: tournamentRes, isLoading: loading } = useSWR(
+    "/api/tournament",
+    fetcher,
+    {
+      revalidateOnFocus: false,
+    }
+  );
+  const tournament: Tournament[] = tournamentRes?.data ?? [];
 
   return (
     <div className="px-6 py-10">
@@ -68,9 +51,9 @@ export default function TournamentSelector() {
                 onClick={() => handleSelect(String(t.id))}
                 className="cursor-pointer rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white/70 dark:from-violet-950/40 dark:to-black/20 backdrop-blur-md p-6 flex flex-col items-center justify-center shadow-md hover:shadow-xl transition-all"
               >
-                <div className="relative w-24 h-24 mb-5">
+                <div className="relative w-24  h-24 mb-5">
                   <Image
-                    src={"/logos/epl.png"}
+                    src={"/image/logo.png"}
                     alt={`${t.TournamnetName} logo`}
                     fill
                     className="object-contain"

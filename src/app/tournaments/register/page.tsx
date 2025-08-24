@@ -1,58 +1,94 @@
 "use client";
 
 import { useState } from "react";
-
+import { Toaster, toast } from "react-hot-toast";
 export default function TeamRegister() {
   const [teamName, setTeamName] = useState("");
   const [description, setDescription] = useState("");
-  const [logo, setLogo] = useState<string | null>(null);
-  const [members, setMembers] = useState([{ id: 1, name: "", role: "" }]);
+  const _id = "tossId";
+  const [members, setMembers] = useState([{ id: 1, playerName: "", role: "" }]);
 
-  // Handle Logo Upload
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setLogo(URL.createObjectURL(e.target.files[0]));
-    }
-  };
-
-  // Add new member
   const addMember = () => {
-    setMembers([...members, { id: Date.now(), name: "", role: "" }]);
+    setMembers([...members, { id: Date.now(), playerName: "", role: "" }]);
   };
 
-  // Remove member
   const removeMember = (id: number) => {
     setMembers(members.filter((m) => m.id !== id));
   };
 
-  // Update member info
-  const updateMember = (id: number, field: "name" | "role", value: string) => {
+  const updateMember = (
+    id: number,
+    field: "playerName" | "role",
+    value: string
+  ) => {
     setMembers(
       members.map((m) => (m.id === id ? { ...m, [field]: value } : m))
     );
   };
 
-  // Handle Submit (mock)
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log({
-      teamName,
-      description,
-      logo,
-      members,
-    });
-    alert("Team Registered Successfully! 🚀");
+    toast.loading("Registering Team Info...", { id: _id });
+    try {
+      const playerResponses = await Promise.all(
+        members.map(async (member) => {
+          const res = await fetch("/api/player", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              data: { playerName: member.playerName, role: member.role },
+            }),
+          });
+          const result = await res.json();
+          if (!res.ok) {
+            toast.error(`Register Failed, Server Error: ${result.error}`, {
+              id: _id,
+            });
+            throw new Error(result.error || "Failed to create player");
+          }
+
+          return result.data.id; 
+        })
+      );
+
+      const teamRes = await fetch("/api/team/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          data: {
+            TeamName: teamName,
+            teamDescription: description,
+            players: playerResponses,
+          },
+        }),
+      });
+
+      const teamResult = await teamRes.json();
+      if (!teamRes.ok) {
+        toast.error("Register Failed, Server Error", { id: _id });
+        throw new Error(teamResult.error || "Failed to create team");
+      }
+      toast.success("Register successfully now contact us in Telegram!", {
+        id: _id,
+      });
+      setTeamName("");
+      setDescription("");
+      setMembers([{ id: 1, playerName: "", role: "" }]);
+    } catch (err) {
+      console.error(err);
+      toast.error("Register Failed, Please Try again", { id: _id });
+    }
   };
 
   return (
     <div className="min-h-screen  py-30 px-6">
+      <Toaster position="bottom-center" />
       <div className="max-w-3xl mx-auto  shadow-lg rounded-xl p-8">
         <h1 className="text-3xl font-bold text-gray-200 mb-6">
           Register Your Team
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Team Name */}
           <div>
             <label className="block text-sm font-medium text-gray-200">
               Team Name
@@ -66,7 +102,6 @@ export default function TeamRegister() {
             />
           </div>
 
-          {/* Description */}
           <div>
             <label className="block text-sm font-medium text-gray-200">
               Description
@@ -79,29 +114,6 @@ export default function TeamRegister() {
             />
           </div>
 
-          {/* Logo Upload */}
-          <div>
-            <label className="block text-sm font-medium text-gray-200">
-              Team Logo
-            </label>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleLogoUpload}
-              className="mt-2"
-            />
-            {logo && (
-              <div className="mt-3">
-                <img
-                  src={logo}
-                  alt="Team Logo"
-                  className="h-20 w-20 object-cover rounded-full border"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Members */}
           <div>
             <h2 className="text-lg font-semibold mb-2">Team Members</h2>
             {members.map((member) => (
@@ -109,9 +121,9 @@ export default function TeamRegister() {
                 <input
                   type="text"
                   placeholder="Member Name"
-                  value={member.name}
+                  value={member.playerName}
                   onChange={(e) =>
-                    updateMember(member.id, "name", e.target.value)
+                    updateMember(member.id, "playerName", e.target.value)
                   }
                   className="w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
                 />
@@ -142,7 +154,6 @@ export default function TeamRegister() {
             </button>
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow hover:bg-indigo-700 transition"

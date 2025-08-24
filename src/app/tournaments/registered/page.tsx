@@ -1,6 +1,8 @@
 "use client";
+import { fetcher } from "@/utli/lib/fetcher";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import useSWR from "swr";
 
 type teamType = {
   id: number;
@@ -9,21 +11,18 @@ type teamType = {
 };
 
 export default function RegisteredTeams() {
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
   const router = useRouter();
 
-  const [teams, setTeams] = useState<teamType[]>();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      const res = await fetch("/api/team");
-      const data = await res.json();
-      setTeams(data.data);
-      setLoading(false);
-    };
-    fetchData();
-  }, []);
+  const { data: teamsRes, isLoading: loading } = useSWR(
+    id ? `/api/team?id=${id}` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+    }
+  );
+  const teams: teamType[] = teamsRes?.data;
 
   return (
     <div className="px-6 md:px-10 lg:px-16 py-20">

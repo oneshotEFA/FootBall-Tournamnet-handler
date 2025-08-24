@@ -1,5 +1,3 @@
-
-
 export type Match = {
   id: number;
   documentId: string;
@@ -16,6 +14,7 @@ export type Match = {
   team_ones: Team[];
   team_twos: Team[];
   goal_scorer: GoalScorer[];
+  Referee?: string;
 };
 
 export type Team = {

@@ -13,7 +13,15 @@ const MatchCard = ({ match }: { match: MatchDetail }) => {
   const formatTime = (timeString: any) => {
     if (isLive) return "LIVE";
     if (isFinished) return "FT";
-    return timeString;
+    const date = new Date(timeString);
+
+    return date.toLocaleString([], {
+      year: "numeric",
+      month: "short",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   };
   function goToDetail() {
     const matchId = match.id;

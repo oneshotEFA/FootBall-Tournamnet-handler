@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import useSWR from "swr";
+import { fetcher } from "@/utli/lib/fetcher";
 
 type teamDetail = {
   TeamName: string;
@@ -16,20 +18,16 @@ type player = {
 
 export default function TeamDetail() {
   const searchparams = useSearchParams();
-  const [loading, setLoading] = useState(true);
-  const [teamInfo, setTeamInfo] = useState<teamDetail>();
-  const id = searchparams.get("id");
 
-  useEffect(() => {
-    const fetchTeamDetail = async () => {
-      setLoading(true);
-      const res = await fetch(`/api/team/detail?id=${id}`);
-      const data = await res.json();
-      setTeamInfo(data.data[0]);
-      setLoading(false);
-    };
-    fetchTeamDetail();
-  }, [id]);
+  const id = searchparams.get("id");
+  const { data: teamInfoRes, isLoading: loading } = useSWR(
+    id ? `/api/team/detail?id=${id}` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+    }
+  );
+  const teamInfo: teamDetail = teamInfoRes?.data[0];
 
   return (
     <div className="min-h-screen py-30">
