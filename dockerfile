@@ -10,11 +10,13 @@ COPY package*.json ./
 # Install dependencies
 RUN npm install
 
+
 # Copy project files
 COPY . .
 
 # Build the app
 RUN npm run build
+
 
 # Set environment variables for runtime from Render
 ENV NODE_ENV=production
