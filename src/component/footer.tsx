@@ -7,19 +7,19 @@ import {
   Github,
   Linkedin,
   Twitter,
+  Instagram,
   Mail,
   MapPin,
   Phone,
   Trophy,
 } from "lucide-react";
-import Image from "next/image";
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Github, href: "#", label: "GitHub" },
+    { icon: Instagram, href: "#", label: "Instagram" },
     { icon: Linkedin, href: "#", label: "LinkedIn" },
     { icon: Mail, href: "mailto:contact@actleague.com", label: "Email" },
   ];
@@ -110,7 +110,7 @@ const Footer: React.FC = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone size={16} className="text-violet-500 flex-shrink-0" />
-                <span>+251 912 345 678</span>
+                <span>+251 985094082</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail size={16} className="text-violet-500 flex-shrink-0" />
@@ -138,16 +138,11 @@ const Footer: React.FC = () => {
               inbox.
             </p>
             <form className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="px-4 py-2 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 flex-1"
-              />
               <button
                 type="submit"
                 className="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 transition-colors duration-200 text-sm font-medium"
               >
-                Subscribe
+                Subscribe To Our Telegram channel
               </button>
             </form>
           </motion.div>

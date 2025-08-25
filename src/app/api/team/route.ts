@@ -3,7 +3,7 @@ export async function GET(req: NextRequest) {
   try {
     const id = req.nextUrl.searchParams.get("id");
     const res = await fetch(
-      `http://localhost:1337/api/teams?filters[tournaments][id][$eq]=${id}`,
+      `${process.env.STRAPI_URL}/api/teams?filters[tournaments][id][$eq]=${id}`,
       {
         headers: {
           Authorization: `Bearer ${process.env.readOnlyToken}`,

@@ -30,6 +30,18 @@ export default function TeamRegister() {
     e.preventDefault();
     toast.loading("Registering Team Info...", { id: _id });
     try {
+      const checkRes = await fetch(
+        `/api/team/check?TeamName=${encodeURIComponent(teamName)}`
+      );
+      const { exists } = await checkRes.json();
+
+      if (exists) {
+        toast.error("Team name already exists! Please choose another name.", {
+          id: _id,
+        });
+        return;
+      }
+
       const playerResponses = await Promise.all(
         members.map(async (member) => {
           const res = await fetch("/api/player", {
@@ -47,7 +59,7 @@ export default function TeamRegister() {
             throw new Error(result.error || "Failed to create player");
           }
 
-          return result.data.id; 
+          return result.data.id;
         })
       );
 

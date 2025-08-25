@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Button, ButtonTwo } from "./buttons";
 import Image from "next/image";
+import Link from "next/link";
 
 const headingVariant = {
   hidden: { opacity: 0, y: 50, scale: 0.95 },
@@ -120,7 +121,9 @@ export default function CustomizableHeader(detail: inputs) {
           className="mt-10 flex flex-wrap gap-4"
         >
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button>{detail.button_1}</Button>
+            <Link href="#tournaments">
+              <Button>{detail.button_1}</Button>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

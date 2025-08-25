@@ -4,7 +4,7 @@ export async function POST(req: NextRequest) {
   try {
     const { data } = await req.json();
   
-    const res = await fetch("http://localhost:1337/api/players", {
+    const res = await fetch(`${process.env.STRAPI_URL}/api/players`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${process.env.createTeam}`,

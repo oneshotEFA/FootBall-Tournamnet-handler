@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Tournament } from "@/utli/type/tournament";
 
-
 import useSWR from "swr";
 import { fetcher } from "@/utli/lib/fetcher";
 export default function TournamentSelector() {
@@ -24,7 +23,7 @@ export default function TournamentSelector() {
   const tournament: Tournament[] = tournamentRes?.data ?? [];
 
   return (
-    <div className="px-6 py-10">
+    <div id="tournaments" className="px-6 py-10">
       <h2 className="text-center font-mono text-2xl md:text-3xl font-bold mb-8 text-violet-600">
         Select Tournament
       </h2>
@@ -66,9 +65,9 @@ export default function TournamentSelector() {
 
                 <span
                   className={`px-4 py-1 rounded-full text-sm font-medium shadow-sm 
-                ${t.TournamnetStatus === "Upcoming" ? "bg-yellow-100 text-yellow-700" : ""} 
-                ${t.TournamnetStatus === "Ongoing" ? "bg-green-100 text-green-700" : ""} 
-                ${t.TournamnetStatus === "Ended" ? "bg-red-100 text-red-700" : ""}`}
+    ${t.TournamnetStatus === "Up-Coming" ? "bg-yellow-200 text-yellow-700" : ""} 
+    ${t.TournamnetStatus === "On-Going" ? "bg-green-200 text-green-700" : ""} 
+    ${t.TournamnetStatus === "Ended" ? "bg-red-200 text-red-700" : ""}`}
                 >
                   {t.TournamnetStatus}
                 </span>

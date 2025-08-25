@@ -21,7 +21,7 @@ type Props = {
 export default function ComingSoon({
   title = "Coming Soon",
   subtitle = "We’re crafting something awesome. Stay tuned!",
-  // By default: 30 days from now
+ 
   launchAt,
 }: Props) {
   const target = useMemo(() => {
@@ -54,10 +54,10 @@ export default function ComingSoon({
 
   return (
     <div className="relative min-h-[80vh] w-full overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white flex items-center justify-center px-6 py-20">
-      {/* Ambient blobs */}
+      
       <div className="pointer-events-none absolute -top-40 -left-40 h-80 w-80 rounded-full bg-indigo-600/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-fuchsia-600/30 blur-3xl" />
-      {/* Subtle grid */}
+    
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.08]"
         style={{
@@ -68,7 +68,7 @@ export default function ComingSoon({
       />
 
       <div className="relative w-full max-w-3xl">
-        {/* Badge */}
+
         <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1 backdrop-blur">
           <Rocket className="h-4 w-4" />
           <span className="text-xs tracking-wide uppercase">
@@ -87,7 +87,7 @@ export default function ComingSoon({
           {subtitle}
         </p>
 
-        {/* Countdown */}
+   
         {target && remaining && (
           <div className="mt-8">
             <div className="mx-auto w-fit rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
@@ -108,40 +108,14 @@ export default function ComingSoon({
           </div>
         )}
 
-        {/* Notify form */}
-        <form
-          className="mx-auto mt-10 flex w-full max-w-xl gap-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            // handle submit here
-          }}
-        >
-          <div className="flex-1 relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <input
-              type="email"
-              required
-              placeholder="Enter your email to get notified"
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-10 py-3 placeholder:text-gray-400 outline-none focus:border-indigo-400/60"
-            />
-          </div>
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-5 py-3 font-semibold shadow-lg shadow-indigo-900/30 hover:opacity-95 active:opacity-90"
-          >
-            <Bell className="h-4 w-4" />
-            Notify Me
-          </button>
-        </form>
-
-        {/* Social row */}
+       
         <div className="mt-8 flex justify-center gap-4 text-gray-400">
           <Social icon={<Twitter className="h-4 w-4" />} label="Twitter" />
           <Social icon={<Instagram className="h-4 w-4" />} label="Instagram" />
           <Social icon={<Github className="h-4 w-4" />} label="GitHub" />
         </div>
 
-        {/* Footer line */}
+   
         <div className="mt-10 flex justify-center">
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
         </div>
