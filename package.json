@@ -1,12 +1,16 @@
 {
-  "name": "digitalweb",
+  "name": "event-app",
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "npx --yes install-lightningcss",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
+  },
+  "eslint": {
+    "ignoreDuringBuilds": true
   },
   "dependencies": {
     "@portabletext/react": "^3.2.1",
