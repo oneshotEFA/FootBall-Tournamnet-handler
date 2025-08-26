@@ -1,33 +1,34 @@
-FROM node:lts-alpine AS base
+# Use Node.js Alpine image (lightweight)
+FROM node:lts-alpine AS builder
 
-# Install build deps for native modules like lightningcss
+# Install build dependencies
 RUN apk add --no-cache python3 make g++
 
-
-# Stage 1: Install dependencies
-FROM base AS deps
 WORKDIR /app
-COPY package.json ./
-RUN corepack enable pnpm && pnpm install --frozen-lockfile
 
+# Copy package files first (for caching layer)
+COPY package.json package-lock.json ./
 
-# Stage 2: Build the application
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+# Install dependencies
+RUN npm ci
+
+# Copy the rest of the app
 COPY . .
-RUN corepack enable pnpm && pnpm run build
 
+# Build the Next.js app
+RUN npm run build
 
-# Stage 3: Production server
-FROM base AS runner
+# -------------------------
+# Production image
+# -------------------------
+FROM node:lts-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Copy standalone output
+# Copy built output
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-RUN if [ -d "/app/public" ]; then cp -r /app/public ./public; fi
+COPY --from=builder /app/public ./public
 
 EXPOSE 3000
 CMD ["node", "server.js"]

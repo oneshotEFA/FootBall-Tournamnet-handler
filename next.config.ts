@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "standalone",
   experimental: {
-    useLightningcss: false, // for your version
-    optimizeCss: false, // future-proof
+    useLightningcss: false,
+    optimizeCss: false,
   },
 };
 
