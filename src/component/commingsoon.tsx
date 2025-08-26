@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  Bell,
+
   Rocket,
-  Mail,
+
   Clock,
   Instagram,
   Twitter,

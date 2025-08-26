@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button, ButtonTwo } from "./buttons";
-import Image from "next/image";
+import { Button } from "./buttons";
+
 import Link from "next/link";
 
 const headingVariant = {

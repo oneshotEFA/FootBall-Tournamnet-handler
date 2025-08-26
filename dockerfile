@@ -10,7 +10,7 @@ COPY package*.json ./
 # Install dependencies
 RUN npm install
 
-RUN npm rebuild lightningcss --build-from-source
+
 # Copy project files
 COPY . .
 

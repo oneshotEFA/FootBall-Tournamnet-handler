@@ -1,9 +1,7 @@
-import { NextConfig } from "next";
+import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: {
-    optimizeCss: false, // disables LightningCSS
-  },
+  /* config options here */
 };
 
 export default nextConfig;
