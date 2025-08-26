@@ -1,7 +1,9 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {
+    useLightningcss: false, // for your version
+    optimizeCss: false, // future-proof
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
