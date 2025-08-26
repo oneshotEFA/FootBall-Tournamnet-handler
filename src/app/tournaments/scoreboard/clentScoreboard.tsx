@@ -2,8 +2,10 @@
 import { useSearchParams } from "next/navigation";
 import { useScoreBoard } from "@/utli/lib/calcualteScoreboard";
 import { Trophy } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function Scoreboard() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id") || "7";
   const { standings, loading } = useScoreBoard(id);
@@ -59,8 +61,13 @@ export default function Scoreboard() {
                   const isTop8 = index < 8;
                   return (
                     <tr
+                      onClick={() =>
+                        router.push(
+                          `/tournaments/registered/detail?id=${team.teamId}`
+                        )
+                      }
                       key={team.teamId ?? team.teamName}
-                      className={`border-b border-gray-200 dark:border-gray-700 ${
+                      className={`border-b cursor-pointer border-gray-200 dark:border-gray-700 ${
                         index % 2 === 0
                           ? "bg-white dark:bg-gray-900"
                           : "bg-gray-50 dark:bg-gray-800"
