@@ -11,19 +11,19 @@ export default function Scoreboard() {
   const { standings, loading } = useScoreBoard(id);
 
   return (
-    <div className="px-6 md:px-10 lg:px-16 py-30">
+    <div className="px-6 md:px-10 lg:px-16 py-30 bg-[#0a0a0a] text-gray-200 min-h-screen">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
         <Trophy className="w-8 h-8 text-yellow-500" />
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <h2 className="text-2xl font-bold text-gray-100">
           Tournament Scoreboard
         </h2>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 shadow-md">
+      <div className="overflow-x-auto rounded-xl border border-gray-700 shadow-md">
         <table className="w-full text-sm md:text-base">
           <thead>
-            <tr className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+            <tr className="bg-gray-800 text-gray-300">
               <th className="px-4 py-3 text-left">#</th>
               <th className="px-4 py-3 text-left">Team</th>
               <th className="px-4 py-3">Played</th>
@@ -42,17 +42,17 @@ export default function Scoreboard() {
               ? Array.from({ length: 15 }).map((_, i) => (
                   <tr
                     key={i}
-                    className="animate-pulse border-b border-gray-200 dark:border-gray-700"
+                    className="animate-pulse border-b border-gray-700"
                   >
                     <td className="px-4 py-3">
-                      <div className="h-4 w-4 bg-gray-300 dark:bg-gray-600 rounded"></div>
+                      <div className="h-4 w-4 bg-gray-600 rounded"></div>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="h-4 w-24 bg-gray-300 dark:bg-gray-600 rounded"></div>
+                      <div className="h-4 w-24 bg-gray-600 rounded"></div>
                     </td>
                     {[...Array(8)].map((_, j) => (
                       <td key={j} className="px-4 py-3 text-center">
-                        <div className="h-4 w-8 mx-auto bg-gray-300 dark:bg-gray-600 rounded"></div>
+                        <div className="h-4 w-8 mx-auto bg-gray-600 rounded"></div>
                       </td>
                     ))}
                   </tr>
@@ -67,16 +67,14 @@ export default function Scoreboard() {
                         )
                       }
                       key={team.teamId ?? team.teamName}
-                      className={`border-b cursor-pointer border-gray-200 dark:border-gray-700 ${
-                        index % 2 === 0
-                          ? "bg-white dark:bg-gray-900"
-                          : "bg-gray-50 dark:bg-gray-800"
+                      className={`border-b cursor-pointer border-gray-700 ${
+                        index % 2 === 0 ? "bg-gray-900" : "bg-gray-800"
                       }`}
                     >
                       <td className="px-4 py-3 font-medium">{index + 1}</td>
                       <td
                         className={`px-4 py-3 font-semibold ${
-                          isTop8 ? "text-violet-400 dark:text-violet-400" : ""
+                          isTop8 ? "text-violet-400" : "text-gray-200"
                         }`}
                       >
                         {team.teamName}
