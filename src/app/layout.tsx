@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ACT TOURNAMENT",
   description: "Act Tournament handler",
+  icons: "/image/logo.png", // simplest valid way
 };
 
 export default function RootLayout({

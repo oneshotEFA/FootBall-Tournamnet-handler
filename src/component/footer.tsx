@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
- 
   Linkedin,
   Twitter,
   Instagram,
@@ -19,9 +18,13 @@ const Footer: React.FC = () => {
 
   const socialLinks = [
     { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Instagram, href: "#", label: "Instagram" },
+    {
+      icon: Instagram,
+      href: "https://www.instagram.com/interact_._?utm_source=qr&igsh=MWd5bmE3Y2lpOWltcg==",
+      label: "Instagram",
+    },
     { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Mail, href: "mailto:contact@actleague.com", label: "Email" },
+    { icon: Mail, href: "mailto:Interact042023@gmail.com", label: "Email" },
   ];
 
   const quickLinks = [
@@ -115,10 +118,10 @@ const Footer: React.FC = () => {
               <div className="flex items-center space-x-3">
                 <Mail size={16} className="text-violet-500 flex-shrink-0" />
                 <a
-                  href="mailto:contact@actleague.com"
+                  href="mailto:Interact042023@gmail.com"
                   className="hover:text-violet-500 transition-colors duration-200"
                 >
-                  contact@actleague.com
+                  Interact042023@gmail.com
                 </a>
               </div>
             </div>
