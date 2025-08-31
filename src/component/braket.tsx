@@ -129,7 +129,7 @@ const Bracket: React.FC<BracketProps> = ({ id }) => {
   );
 
   return (
-    <div className="flex w-full flex-col items-center justify-center min-h-screen bg-gradient-to-b from-gray-900 to-black text-gray-200 md:p-5  lg:p-10">
+    <div className="flex w-full flex-col items-center pt-10 lg:p-15 min-h-screen bg-gradient-to-b from-gray-900 to-black text-gray-200 md:p-5  lg:p-10">
       <div className="text-center mb-7 lg:mb-12">
         <h1 className="lg:text-4xl md:text-3xl text-2xl font-extrabold font-mono uppercase text-white">
           Tournament Bracket
