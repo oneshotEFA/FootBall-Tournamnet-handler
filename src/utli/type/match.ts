@@ -12,6 +12,7 @@ export interface Match {
   matchType: string | null;
   MatchName: string;
   Referee: string | null;
+  goal_scorer?: GoalScorer[];
   team_ones: Team[];
   team_twos: Team[];
 }
