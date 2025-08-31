@@ -13,6 +13,7 @@ import { MatchCardSkeleton } from "@/component/skeltons/matchCard";
 import { Tournament } from "@/utli/type/tournament";
 import { MatchDetail } from "@/utli/type/team";
 import { fetcher } from "@/utli/lib/fetcher";
+import Link from "next/link";
 
 export default function MatchListing() {
   const searchParams = useSearchParams();
@@ -117,10 +118,13 @@ export default function MatchListing() {
                 <Calendar className="w-4 h-4 text-yellow-300" />
                 <span>Starts: {tournament?.startingDate}</span>
               </div>
-              <div className="flex items-center gap-2">
+              <Link
+                href={"https://maps.app.goo.gl/VCzYDs89sZyqWpQZ8"}
+                className="flex cursor-pointer items-center gap-2"
+              >
                 <MapPin className="w-4 h-4 text-yellow-300" />
                 <span>{tournament?.Location}</span>
-              </div>
+              </Link>
               <div className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-yellow-300" />
                 <span>Prize: {tournament?.prize}</span>

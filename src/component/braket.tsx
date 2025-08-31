@@ -58,8 +58,8 @@ const Bracket: React.FC<BracketProps> = ({ id }) => {
             logoUrl: "https://placehold.co/60x60/444/fff?text=?",
           },
         ]);
-  const quarterLeftMatch = quarterFinals.filter((_, i) => i === 0 || i === 2);
-  const quarterRightMatch = quarterFinals.filter((_, i) => i === 1 || i === 3);
+  const quarterLeftMatch = quarterFinals.filter((_, i) => i === 0 || i === 1);
+  const quarterRightMatch = quarterFinals.filter((_, i) => i === 2 || i === 3);
   const placeholderMatch = () => [
     {
       id: 0,
