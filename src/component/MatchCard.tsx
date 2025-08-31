@@ -45,8 +45,8 @@ const MatchCard = ({ match }: { match: MatchDetail }) => {
               isLive
                 ? "bg-green-500 text-white animate-pulse"
                 : isFinished
-                  ? "bg-gray-600 text-gray-300"
-                  : "bg-blue-600 text-white"
+                ? "bg-gray-600 text-gray-300"
+                : "bg-blue-600 text-white"
             }
           `}
           >
@@ -61,10 +61,10 @@ const MatchCard = ({ match }: { match: MatchDetail }) => {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center text-xs">
-              {match.team_ones[0].TeamName.charAt(0)}
+              {match.team_ones[0]?.TeamName?.charAt(0)}
             </div>
             <span className="text-white font-medium">
-              {match.team_ones[0].TeamName}
+              {match.team_ones[0]?.TeamName}
             </span>
           </div>
           {(isLive || isFinished) && (
@@ -77,10 +77,10 @@ const MatchCard = ({ match }: { match: MatchDetail }) => {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center text-xs">
-              {match.team_twos[0].TeamName.charAt(0)}
+              {match.team_twos[0]?.TeamName.charAt(0)}
             </div>
             <span className="text-white font-medium">
-              {match.team_twos[0].TeamName}
+              {match.team_twos[0]?.TeamName}
             </span>
           </div>
           {(isLive || isFinished) && (

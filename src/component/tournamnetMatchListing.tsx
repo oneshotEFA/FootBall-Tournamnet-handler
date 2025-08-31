@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, use } from "react";
 import useSWR from "swr";
 import { Trophy, Users, Table, Calendar, MapPin, Star } from "lucide-react";
 import Image from "next/image";
@@ -18,6 +18,7 @@ export default function MatchListing() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const router = useRouter();
+  const [search, setSearch] = useState("");
 
   const gameDate = ["Up-Coming", "On-Going", "Played"];
   const [selectedDate, setSelectedDate] = useState(0);
@@ -38,13 +39,31 @@ export default function MatchListing() {
   );
 
   const matches: MatchDetail[] = matchesRes?.data ?? [];
-
   useEffect(() => {
     if (!matches || matches.length === 0) return;
+
     setFiltered(
-      matches.filter((s) => s.MatchStatus === gameDate[selectedDate])
+      matches.filter((s) => {
+        const statusMatch = s.MatchStatus === gameDate[selectedDate];
+
+        if (!search) {
+          // No search → only filter by status
+          return statusMatch;
+        }
+
+        const searchMatch =
+          s.team_ones?.[0]?.TeamName.toLowerCase().includes(
+            search.toLowerCase()
+          ) ||
+          s.team_twos?.[0]?.TeamName.toLowerCase().includes(
+            search.toLowerCase()
+          );
+
+        // Must match BOTH status and search
+        return statusMatch && searchMatch;
+      })
     );
-  }, [selectedDate, matches]);
+  }, [selectedDate, matches, search]);
 
   const dataToRender = filtered ?? [];
 
@@ -135,21 +154,55 @@ export default function MatchListing() {
       )}
 
       {/* Date filter */}
-      <div className="flex justify-center gap-5 md:gap-8 lg:gap-10">
-        {gameDate.map((date, idx) => (
-          <div
-            key={idx}
-            onClick={() => setSelectedDate(idx)}
-            className={`px-5 py-2 text-sm md:text-base rounded-full cursor-pointer transition-all duration-300 font-medium
-              ${
-                selectedDate === idx
-                  ? "bg-violet-600 text-white  shadow-md scale-105"
-                  : "border border-violet-500 text-violet-600 text-[11px] lg:text-base hover:bg-violet-500 hover:text-white"
-              }`}
-          >
-            {date}
+      <div className="flex flex-col items-center gap-4">
+        {/* Search Input */}
+        <div className="w-full max-w-md">
+          <div className="relative group">
+            <input
+              type="text"
+              placeholder="Search games..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full px-5 py-2.5 rounded-xl bg-gray-800/60 backdrop-blur-sm border border-violet-500/40 
+                 text-sm md:text-base text-gray-200 placeholder-gray-400 
+                 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 
+                 transition-all duration-300 shadow-md group-hover:shadow-lg"
+            />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5 absolute right-4 top-1/2 transform -translate-y-1/2 
+                 text-violet-400 transition-colors duration-300 group-hover:text-violet-300"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M21 21l-4.35-4.35M16.65 10.65a6 6 0 11-12 0 6 6 0 0112 0z"
+              />
+            </svg>
           </div>
-        ))}
+        </div>
+
+        {/* Date Filter */}
+        <div className="flex justify-center flex-wrap gap-5 md:gap-8 lg:gap-10">
+          {gameDate.map((date, idx) => (
+            <div
+              key={idx}
+              onClick={() => setSelectedDate(idx)}
+              className={`px-5 py-2 text-sm md:text-base rounded-[7px] cursor-pointer transition-all duration-300 font-medium
+          ${
+            selectedDate === idx
+              ? "bg-violet-600 text-white shadow-md scale-105"
+              : "border border-violet-500 text-violet-600 text-[11px] lg:text-base hover:bg-violet-500 hover:text-white"
+          }`}
+            >
+              {date}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Matches */}
