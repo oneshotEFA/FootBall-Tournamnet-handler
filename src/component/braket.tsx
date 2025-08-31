@@ -103,29 +103,35 @@ const Bracket: React.FC<BracketProps> = ({ id }) => {
       onClick={() => {
         router.push(`/tournaments/registered/detail?id=${team.id}`);
       }}
-      className="relative cursor-pointer flex items-center bg-gray-800 rounded-full pr-4 shadow-md w-56 my-2 h-14 hover:scale-105 transition-transform"
+      className="
+      relative cursor-pointer flex items-center 
+      bg-gray-800 rounded-full pr-1 shadow-md 
+      w-16 sm:w-24 md:w-32 lg:w-48 
+      h-6 sm:h-8 md:h-10 lg:h-12 
+      hover:scale-105 transition-transform mt-1 md:mt-4 lg:mt-6
+    "
     >
       {team.logoUrl ? (
         <img
           src={team.logoUrl}
           alt={team.name}
-          className="w-12 h-12 rounded-full border-2 border-gray-700 object-cover"
+          className="w-4 h-4 sm:w-6 sm:h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 rounded-full border border-gray-700 object-cover"
         />
       ) : (
-        <div className="w-12 h-12 rounded-full border-2 border-gray-700 bg-gray-600 flex items-center justify-center text-gray-300 text-xs">
+        <div className="w-4 h-4 sm:w-6 sm:h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 rounded-full border border-gray-700 bg-gray-600 flex items-center justify-center text-gray-300 text-[8px] sm:text-[10px] md:text-xs">
           ?
         </div>
       )}
-      <span className="ml-4 text-white font-semibold tracking-wide">
+      <span className="ml-1 sm:ml-2 md:ml-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm text-white font-semibold tracking-wide truncate">
         {team.name}
       </span>
     </div>
   );
 
   return (
-    <div className="flex w-full flex-col items-center justify-center min-h-screen bg-gradient-to-b from-gray-900 to-black text-gray-200 p-10">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-extrabold uppercase text-white">
+    <div className="flex w-full flex-col items-center justify-center min-h-screen bg-gradient-to-b from-gray-900 to-black text-gray-200 md:p-5  lg:p-10">
+      <div className="text-center mb-7 lg:mb-12">
+        <h1 className="lg:text-4xl md:text-3xl text-2xl font-extrabold font-mono uppercase text-white">
           Tournament Bracket
         </h1>
         <h2 className="text-lg tracking-wider text-gray-400">
@@ -133,41 +139,49 @@ const Bracket: React.FC<BracketProps> = ({ id }) => {
         </h2>
       </div>
 
-      <div className="flex w-full max-w-7xl justify-between">
-        <div className="flex flex-col items-end space-y-12">
+      {/* 🔑 Wrap your bracket in a scalable container */}
+      <div
+        className="
+        flex w-full max-w-7xl items-center justify-center
+        scale-95  sm:scale-105 md:scale-115 
+        origin-top
+      "
+      >
+        {/* LEFT SIDE (QF -> SF) */}
+        <div className="flex flex-col items-end space-y-8 sm:space-y-10 md:space-y-12">
           {quarterLeftMatch.map((match, i) => (
             <div key={i} className="flex">
-              <div className="flex gap-10 flex-col">
+              <div className="flex gap-6 sm:gap-8 md:gap-10 flex-col">
                 <TeamBox team={match[0]} />
                 <TeamBox team={match[1]} />
               </div>
-              <div className="w-16 border-t border-gray-500 self-center"></div>
+              <div className="w-3 sm:w-12 md:w-16 border-t border-gray-500 self-center"></div>
             </div>
           ))}
         </div>
 
         {/* SEMI-FINAL LEFT */}
-        <div className="flex flex-col gap-5 justify-center">
+        <div className="flex flex-col gap-3 sm:gap-4 md:gap-5 justify-center">
           {semiFinals[0] && (
             <div className="flex">
-              <div className="flex gap-10 flex-col">
+              <div className="flex gap-6 sm:gap-8 md:gap-10 flex-col">
                 <TeamBox team={semiFinals[0][0]} />
                 <TeamBox team={semiFinals[0][1]} />
               </div>
-              <div className="w-16 border-t border-gray-500 self-center"></div>
+              <div className="w-3 sm:w-12 md:w-16 border-t border-gray-500 self-center"></div>
             </div>
           )}
         </div>
 
         {/* FINAL */}
-        <div className="flex flex-col justify-center items-center relative top-15">
+        <div className="flex flex-col justify-center items-center relative top-10 md:top-15">
           {final.length > 0 && (
             <div className="flex flex-col items-center">
               <TeamBox team={final[0]} />
               <TeamBox team={final[1]} />
             </div>
           )}
-          <div className="w-24 h-24 mt-4 flex items-center justify-center">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mt-4 flex items-center justify-center">
             🏆
           </div>
         </div>
@@ -176,8 +190,8 @@ const Bracket: React.FC<BracketProps> = ({ id }) => {
         <div className="flex flex-col justify-center">
           {semiFinals[1] && (
             <div className="flex">
-              <div className="w-16 border-t border-gray-500 self-center"></div>
-              <div className="flex gap-10 flex-col">
+              <div className="w-3 sm:w-12 md:w-16 border-t border-gray-500 self-center"></div>
+              <div className="flex gap-6 sm:gap-8 md:gap-10 flex-col">
                 <TeamBox team={semiFinals[1][0]} />
                 <TeamBox team={semiFinals[1][1]} />
               </div>
@@ -186,11 +200,11 @@ const Bracket: React.FC<BracketProps> = ({ id }) => {
         </div>
 
         {/* RIGHT SIDE (QF -> SF) */}
-        <div className="flex flex-col items-start space-y-12">
+        <div className="flex flex-col items-start space-y-8 sm:space-y-10 md:space-y-12">
           {quarterRightMatch.map((match, i) => (
             <div key={i} className="flex">
-              <div className="w-16 border-t border-gray-500 self-center"></div>
-              <div className="flex gap-10 flex-col">
+              <div className="w-3 sm:w-12 md:w-16 border-t border-gray-500 self-center"></div>
+              <div className="flex gap-6 sm:gap-8 md:gap-10 flex-col">
                 <TeamBox team={match[0]} />
                 <TeamBox team={match[1]} />
               </div>
@@ -201,5 +215,4 @@ const Bracket: React.FC<BracketProps> = ({ id }) => {
     </div>
   );
 };
-
 export default Bracket;

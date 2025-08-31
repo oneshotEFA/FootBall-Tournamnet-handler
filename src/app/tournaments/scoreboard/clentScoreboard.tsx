@@ -13,7 +13,7 @@ export default function Scoreboard() {
   const groupStageEnds = standings.every((team) => team.played === 2);
 
   return (
-    <div className="px-6 md:px-10 lg:px-16 py-30 bg-[#0a0a0a] text-gray-200 min-h-screen">
+    <div className="px-1 md:px-10 lg:px-16 py-30 bg-[#0a0a0a] text-gray-200 min-h-screen">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
         <Trophy className="w-8 h-8 text-yellow-500" />
@@ -22,7 +22,7 @@ export default function Scoreboard() {
         </h2>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-gray-700 shadow-md">
+      <div className="px-4 overflow-x-auto rounded-xl border border-gray-700 shadow-md">
         <table className="w-full text-sm md:text-base">
           <thead>
             <tr className="bg-gray-800 text-gray-300">
@@ -101,7 +101,7 @@ export default function Scoreboard() {
       </div>
       <div>
         <div>
-          <div className="min-h-screen flex justify-center  w-full">
+          <div className=" w-full">
             {groupStageEnds && <Bracket id={Number(id)} />}
           </div>
         </div>
