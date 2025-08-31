@@ -10,6 +10,7 @@ import {
   Twitter,
   Instagram,
 } from "lucide-react";
+import Link from "next/link";
 
 export default function ContactMe() {
   const [loading, setLoading] = useState(false);
@@ -81,9 +82,22 @@ export default function ContactMe() {
 
         {/* Social row */}
         <div className="mt-8 flex justify-center gap-4 text-gray-400">
-          <Social icon={<Twitter className="h-4 w-4" />} label="Twitter" />
-          <Social icon={<Instagram className="h-4 w-4" />} label="Instagram" />
-          <Social icon={<Github className="h-4 w-4" />} label="GitHub" />
+          <Link href={"#"}>
+            <Social icon={<Twitter className="h-4 w-4" />} label="Twitter" />
+          </Link>
+          <Link
+            href={
+              "https://www.instagram.com/eph_mesfin?igsh=dTFwemZ0MjY4czNw&utm_source=qr"
+            }
+          >
+            <Social
+              icon={<Instagram className="h-4 w-4" />}
+              label="Instagram"
+            />
+          </Link>
+          <Link href={"https://github.com/oneshotEFA"}>
+            <Social icon={<Github className="h-4 w-4" />} label="GitHub" />
+          </Link>
         </div>
       </div>
     </div>

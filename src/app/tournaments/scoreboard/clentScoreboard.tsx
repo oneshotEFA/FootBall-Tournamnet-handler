@@ -3,12 +3,14 @@ import { useSearchParams } from "next/navigation";
 import { useScoreBoard } from "@/utli/lib/calcualteScoreboard";
 import { Trophy } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Bracket from "@/component/braket";
 
 export default function Scoreboard() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id") || "7";
   const { standings, loading } = useScoreBoard(id);
+  const groupStageEnds = standings.every((team) => team.played === 2);
 
   return (
     <div className="px-6 md:px-10 lg:px-16 py-30 bg-[#0a0a0a] text-gray-200 min-h-screen">
@@ -96,6 +98,13 @@ export default function Scoreboard() {
                 })}
           </tbody>
         </table>
+      </div>
+      <div>
+        <div>
+          <div className="min-h-screen flex justify-center  w-full">
+            {groupStageEnds && <Bracket id={Number(id)} />}
+          </div>
+        </div>
       </div>
     </div>
   );

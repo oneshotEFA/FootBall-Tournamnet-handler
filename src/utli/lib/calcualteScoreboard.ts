@@ -43,13 +43,12 @@ export const useScoreBoard = (id: string) => {
     goalDiff: 0,
     points: 0,
   }));
-  console.log("Real Scoreboard:", teams);
 
   playedMatches.forEach((m) => {
     const team1 = m.team_ones?.[0]?.TeamName;
     const team2 = m.team_twos?.[0]?.TeamName;
-    const team1Score = parseInt(m.Team1Score, 10);
-    const team2Score = parseInt(m.Team2Score, 10);
+    const team1Score = parseInt(m.Team1Score ?? "0", 10);
+    const team2Score = parseInt(m.Team2Score ?? "0", 10);
 
     if (!team1 || !team2) return;
 
