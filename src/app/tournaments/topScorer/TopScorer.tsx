@@ -17,7 +17,7 @@ export default function TopScorer() {
   }
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
+    <div className="p-6 py-30 max-w-4xl mx-auto">
       <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
         🏆 Top 10 Goal Scorers Of The Tournament
       </h2>
