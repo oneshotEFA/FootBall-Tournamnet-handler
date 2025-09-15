@@ -132,25 +132,41 @@ export default function MatchListing() {
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <button
-                onClick={() => router.push(`/tournaments/scoreboard?id=${id}`)}
-                className="flex items-center gap-2 px-5 py-2 bg-white text-violet-700 font-semibold rounded-lg shadow hover:bg-gray-100 transition"
-              >
-                <Table className="w-4 h-4" /> Scoreboard
-              </button>
+              {tournament?.TournamnetStatus === "On-Going" && (
+                <button
+                  onClick={() =>
+                    router.push(`/tournaments/scoreboard?id=${id}`)
+                  }
+                  className="flex items-center gap-2 px-5 py-2 bg-white text-violet-700 font-semibold rounded-lg shadow hover:bg-gray-100 transition"
+                >
+                  <Table className="w-4 h-4" /> Scoreboard
+                </button>
+              )}
               <button
                 onClick={() => router.push(`/tournaments/registered?id=${id}`)}
                 className="flex items-center gap-2 px-5 py-2 bg-white text-violet-700 font-semibold rounded-lg shadow hover:bg-gray-100 transition"
               >
                 <Users className="w-4 h-4" /> Registered Teams
               </button>
-              {tournament?.TournamnetStatus === "Up-Coming" && (
+
+              {tournament?.TournamnetStatus === "On-Going" && (
                 <button
-                  onClick={() => router.push("/tournaments/register?id=123")}
-                  className="px-6 py-2 bg-yellow-400 text-black font-semibold rounded-lg shadow hover:bg-yellow-500 transition"
+                  onClick={() => router.push(`/tournaments/topScorer?id=${id}`)}
+                  className="px-6 py-2 bg-violet-400 text-black font-semibold rounded-lg shadow hover:bg-violet-500 transition"
                 >
-                  Register
+                  Top Scorers
                 </button>
+              )}
+
+              {tournament?.TournamnetStatus === "Up-Coming" && (
+                <>
+                  <button
+                    onClick={() => router.push("/tournaments/register?id=123")}
+                    className="px-6 py-2 bg-yellow-400 text-black font-semibold rounded-lg shadow hover:bg-yellow-500 transition"
+                  >
+                    Register
+                  </button>
+                </>
               )}
             </div>
           </div>
