@@ -1,9 +1,11 @@
 "use client";
-
 import { useTopScorer } from "@/utli/lib/calculateTopScorer";
+import { useSearchParams } from "next/navigation";
 
-export default function TopScorer({ id }: { id: string }) {
+export default function TopScorer() {
+  const id = useSearchParams().get("id") || "";
   const { topScorers, error, loadingGoalScorer } = useTopScorer(id);
+
   const filterTopScorer = topScorers.slice(0, 10);
 
   if (loadingGoalScorer) {
@@ -15,8 +17,8 @@ export default function TopScorer({ id }: { id: string }) {
   }
 
   return (
-    <div className="p-6 py-30 max-w-4xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6 text-center text-gray-300">
+    <div className="p-6 max-w-4xl mx-auto">
+      <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
         🏆 Top 10 Goal Scorers Of The Tournament
       </h2>
       <div className="overflow-x-auto rounded-lg shadow-lg border border-gray-200">
