@@ -10,7 +10,7 @@ export default function Scoreboard() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id") || "7";
   const { standings, loading } = useScoreBoard(id);
-  const groupStageEnds = standings.every((team) => team.played === 2);
+  const groupStageEnds = standings.every((team) => team.played >= 2);
 
   return (
     <div className="px-1 md:px-10 lg:px-16 pt-30 bg-[#0a0a0a] text-gray-200 min-h-screen">
